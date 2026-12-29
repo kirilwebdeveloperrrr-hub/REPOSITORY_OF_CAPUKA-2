@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT-camp · Мої враження (24–30.12.2026)</title>
+  <style>
+    :root {
+      --bg: #eef4f8;
+      --surface: #ffffff;
+      --surface-soft: #f6fafe;
+      --text: #14222c;
+      --muted: #536878;
+      --accent: #1d5d8c;
+      --accent-dark: #103b5c;
+      --accent-soft: #dceefa;
+      --warn-bg: #fff6e5;
+      --warn-text: #8c5300;
+      --ok-bg: #e4f6ec;
+      --ok-text: #18643a;
+      --border: #d5e3ed;
+      --shadow: 0 10px 30px rgba(16, 59, 92, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, #3a86b8 0%, #15496e 55%, #0d2b42 100%);
+      color: #fff;
+      padding: 68px 20px 58px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #e2f1fb;
+      font-size: 1.08rem;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: #d3e9f7;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      padding: 12px 16px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      color: var(--accent-dark);
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .pill-info {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .time-tag {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent-dark);
+      align-self: start;
+    }
+
+    .rating-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .rating-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .rating-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .bar {
+      height: 10px;
+      background: #e6eff5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #2b7cb3, #13466b);
+      border-radius: 999px;
+    }
+
+    .quote {
+      background: linear-gradient(135deg, #ffffff, #f2f8fc);
+      border-left: 5px solid var(--accent);
+      border-radius: 16px;
+      padding: 28px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-slot {
+      background: var(--surface);
+      border: 2px dashed #9cb8cc;
+      border-radius: 16px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+      .time-tag {
+        text-align: left;
+        width: fit-content;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">❄️ Зимова зміна · Закарпаття</div>
+      <h1>IT-camp — Мої враження</h1>
+      <p>Особистий щоденник зміни 24.12.2026 – 30.12.2026: сніг, дорога довжиною в 12 годин, нові друзі та чесні підсумки.</p>
+      <div class="stats">
+        <div class="stat">
+          <strong>24–30.12</strong>
+          <span>Дати зміни</span>
+        </div>
+        <div class="stat">
+          <strong>-2°C</strong>
+          <span>Найхолодніше (26.12)</span>
+        </div>
+        <div class="stat">
+          <strong>12 год</strong>
+          <span>Реальний час у дорозі</span>
+        </div>
+        <div class="stat">
+          <strong>4 особи</strong>
+          <span>У моїй кімнаті</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#atmosphere">Атмосфера</a></li>
+      <li><a href="#road">Дорога і команда</a></li>
+      <li><a href="#activities">Активності</a></li>
+      <li><a href="#people-food">Люди та їжа</a></li>
+      <li><a href="#verdict">Вердикт</a></li>
+      <li><a href="#gallery">Фото</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="atmosphere">
+      <div class="section-head">
+        <h2>Загальне враження та погода</h2>
+        <span class="section-sub">Закарпаття, 2026</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-ok">Плюс</span>
+          <h3>Неймовірна зимова атмосфера</h3>
+          <p>Атмосфера в таборі була неймовірною. Сніг лежав усюди, а найхолодніше було лише 26 грудня — близько -2°C. Набагато тепліше, ніж у Києві, тому зміна загалом дуже сподобалася.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-info">Оцінки за відчуттями</span>
+          <div class="rating-list">
+            <div class="rating-row">
+              <div class="rating-label"><span>Атмосфера і погода</span><span>9/10</span></div>
+              <div class="bar"><span style="width: 90%;"></span></div>
+            </div>
+            <div class="rating-row">
+              <div class="rating-label"><span>Компанія та друзі</span><span>9/10</span></div>
+              <div class="bar"><span style="width: 90%;"></span></div>
+            </div>
+            <div class="rating-row">
+              <div class="rating-label"><span>Їжа</span><span>9/10</span></div>
+              <div class="bar"><span style="width: 90%;"></span></div>
+            </div>
+            <div class="rating-row">
+              <div class="rating-label"><span>Організація і логістика</span><span>6/10</span></div>
+              <div class="bar"><span style="width: 60%;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="road">
+      <div class="section-head">
+        <h2>Дорога, заселення та вожаті</h2>
+        <span class="section-sub">Старт о ~07:00</span>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="time-tag">12 год у дорозі</div>
+          <div>
+            <h3>Замість обіцяних 10 годин</h3>
+            <p>Виїхали приблизно о сьомій ранку. Вожаті казали, що їхати 10 годин, але вийшло всі 12. Спати в автобусі було не варіант, тому більшість приїхали добряче втомленими.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="time-tag">Кімната на 4</div>
+          <div>
+            <h3>Заселення</h3>
+            <p>Заселився разом із ще трьома хлопцями/учасниками — компактна компанія для відпочинку після довгої дороги.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="time-tag">Команда</div>
+          <div>
+            <h3>Вожаті</h3>
+            <p>Головною вожатою була <strong>Юля</strong>, серед вожатих — <strong>Ангеліна</strong> та ще одна вожата з іншої групи, з якою не встиг познайомитися ближче.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="section-head">
+        <h2>Ігри, походи та вечори</h2>
+        <span class="section-sub">Що було, а чого не вистачало</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-ok">Запам'яталося</span>
+          <h3>Ігри в автобусі</h3>
+          <p>Більшість ігор пройшло саме в дорозі: співали, грали у «Зламаний телефон» та інші ігри, які трохи рятували 12-годинний переїзд.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-warn">Несподіванка</span>
+          <h3>Похід у гори та дискотеки</h3>
+          <p>Похід був лише один — у гори, про який ніхто заздалегідь не попередив. Дискотеки ж більше нагадували конкурси, а класичних квестів не було.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-warn">Без ентузіазму</span>
+          <h3>Ранкова розминка</h3>
+          <p>З активностей зранку була лише розминка, яку більшість учасників не надто любили.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="people-food">
+      <div class="section-head">
+        <h2>Люди та кухня</h2>
+        <span class="section-sub">Соціальний підсумок</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-ok">Головний плюс</span>
+          <h3>Адекватні люди та нові друзі</h3>
+          <p>Контингент був адекватним, завдяки чому легко вдалося завести багато нових друзів.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-info">Їжа vs Напої</span>
+          <h3>Дуже смачно, але є нюанс</h3>
+          <p>Годували справді дуже смачно, проте щодо напоїв враження вже не такі захоплені.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verdict">
+      <div class="section-head">
+        <h2>Підсумок і порада</h2>
+        <span class="section-sub">Чи варто їхати</span>
+      </div>
+      <blockquote class="quote">
+        «Якщо ви хочете поїхати, відпочити або завести адекватних друзів — сміливо їдьте в цей табір».
+      </blockquote>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <h2>Фотографії</h2>
+        <span class="section-sub">Можна підставити свої знімки</span>
+      </div>
+      <div class="gallery-grid">
+        <div class="photo-slot">Фото 1: Сніг у Закарпатті</div>
+        <div class="photo-slot">Фото 2: Похід у гори</div>
+        <div class="photo-slot">Фото 3: Компанія та кімната</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    IT-camp · Закарпаття · 24.12.2026 – 30.12.2026
+  </footer>
+
+</body>
+</html>
