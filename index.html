@@ -295,31 +295,38 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
     }
 
-    .photo-slot {
+    .photo-card {
       background: var(--surface);
-      border: 2px dashed #9cb8cc;
+      border: 1px solid var(--border);
       border-radius: 16px;
-      min-height: 180px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 0.92rem;
     }
 
-    .gallery-grid img {
+    .photo-card img {
       width: 100%;
-      height: 180px;
+      height: 260px;
       object-fit: cover;
-      border-radius: 16px;
       display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--surface);
     }
 
     footer {
@@ -427,94 +434,36 @@
           <div class="time-tag">12 год у дорозі</div>
           <div>
             <h3>Замість обіцяних 10 годин</h3>
-            <p>Виїхали приблизно о сьомій ранку. Вожаті казали, що їхати 10 годин, але вийшло всі 12. Спати в автобусі було не варіант, тому більшість приїхали добряче втомленими.</p>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="time-tag">Кімната на 4</div>
-          <div>
-            <h3>Заселення</h3>
-            <p>Заселився разом із ще трьома хлопцями/учасниками — компактна компанія для відпочинку після довгої дороги.</p>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <div class="time-tag">Команда</div>
-          <div>
-            <h3>Вожаті</h3>
-            <p>Головною вожатою була <strong>Юля</strong>, серед вожатих — <strong>Ангеліна</strong> та ще одна вожата з іншої групи, з якою не встиг познайомитися ближче.</p>
+            <p>Виїхали приблизно о сьомій ранку. Вожаті казали, що їхати 10 годин, але вийшло всі 12. Спати в автобусі було не варіант, тому більшість приїхали до табору вже втомленими ввечері.</p>
           </div>
         </article>
       </div>
-    </section>
-
-    <section id="activities">
-      <div class="section-head">
-        <h2>Ігри, походи та вечори</h2>
-        <span class="section-sub">Що було, а чого не вистачало</span>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="pill pill-ok">Запам'яталося</span>
-          <h3>Ігри в автобусі</h3>
-          <p>Більшість ігор пройшло саме в дорозі: співали, грали у «Зламаний телефон» та інші ігри, які трохи рятували 12-годинний переїзд.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-warn">Несподіванка</span>
-          <h3>Похід у гори та дискотеки</h3>
-          <p>Похід був лише один — у гори, про який ніхто заздалегідь не попередив. Дискотеки ж більше нагадували конкурси, а класичних квестів не було.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-warn">Без ентузіазму</span>
-          <h3>Ранкова розминка</h3>
-          <p>З активностей зранку була лише розминка, яку більшість учасників не надто любили.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="people-food">
-      <div class="section-head">
-        <h2>Люди та кухня</h2>
-        <span class="section-sub">Соціальний підсумок</span>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <span class="pill pill-ok">Головний плюс</span>
-          <h3>Адекватні люди та нові друзі</h3>
-          <p>Контингент був адекватним, завдяки чому легко вдалося завести багато нових друзів.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-info">Їжа vs Напої</span>
-          <h3>Дуже смачно, але є нюанс</h3>
-          <p>Годували справді дуже смачно, проте щодо напоїв враження вже не такі захоплені.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="verdict">
-      <div class="section-head">
-        <h2>Підсумок і порада</h2>
-        <span class="section-sub">Чи варто їхати</span>
-      </div>
-      <blockquote class="quote">
-        «Якщо ви хочете поїхати, відпочити або завести адекватних друзів — сміливо їдьте в цей табір».
-      </blockquote>
     </section>
 
     <section id="gallery">
       <div class="section-head">
-        <h2>Фотографії</h2>
-        <span class="section-sub">Можна підставити свої знімки</span>
+        <h2>Фотогалерея</h2>
+        <span class="section-sub">Закарпаття, грудень 2026</span>
       </div>
       <div class="gallery-grid">
-        <div class="photo-slot">Фото 1: Сніг у Закарпатті</div>
-        <div class="photo-slot">Фото 2: Похід у гори</div>
-        <div class="photo-slot">Фото 3: Компанія та кімната</div>
+        <figure class="photo-card">
+          <img src="5307535854018438793.jpg" alt="Наш затишний корпус у снігу ввечері" />
+          <figcaption class="photo-caption">Наш затишний корпус у снігу ввечері</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="da53b7f1-b417-495e-b00e-57c1a184e17f.jpg" alt="Мальовничі Карпати навколо табору" />
+          <figcaption class="photo-caption">Мальовничі Карпати навколо табору</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="faa73a8e-f51f-480a-9ecd-f1efecdae23a.jpg" alt="Катання на схилі та перші спроби на лижах" />
+          <figcaption class="photo-caption">Катання на схилі та перші спроби на лижах</figcaption>
+        </figure>
       </div>
     </section>
   </main>
 
   <footer>
-    IT-camp · Закарпаття · 24.12.2026 – 30.12.2026
+    <p>IT-camp · Грудень 2026 · Особистий щоденник вражень</p>
   </footer>
 
 </body>
